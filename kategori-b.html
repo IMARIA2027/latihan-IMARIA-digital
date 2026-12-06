@@ -4864,12 +4864,13 @@
             const top = Math.max(firstTop, controlsHeight);
             document.body.style.setProperty('--controls-height', controlsHeight + 'px');
 
-            const limits = questionTables.map(table => {
+            const mentalReferenceRows = [5, 7, 10];
+            const limits = questionTables.map((table, box) => {
                 const section = table.parentElement;
                 const borderAndScrollbar = Math.max(0, section.getBoundingClientRect().height - table.getBoundingClientRect().height);
                 const answerRow = table.rows[table.rows.length - 1];
                 const fixedHeight = table.tHead.getBoundingClientRect().height + answerRow.getBoundingClientRect().height;
-                const rowCount = table.tBodies[0].rows.length - 1;
+                const rowCount = stageIndex === 1 ? mentalReferenceRows[box] : table.tBodies[0].rows.length - 1;
                 const available = window.innerHeight - top - borderAndScrollbar - fixedHeight - 2;
                 return Math.floor(available / rowCount);
             });
